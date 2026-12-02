@@ -1,0 +1,8 @@
+import { Link, useNavigation } from 'react-router';
+import { ArrowUpRight, Menu, ShoppingBag, X } from 'lucide-react';
+import { useCart } from '@/hooks/use-ecommerce-cart';
+import { useDisclosure } from '@/hooks/use-disclosure';
+export function SiteHeader() {
+ const cart = useCart(); const menu = useDisclosure(); const navigation = useNavigation();
+ return <><a className="skip-link" href="#contenido">Saltar al contenido</a><header className="site-header"><Link className="wordmark" to="/" aria-label="HAGO LA MÍA, inicio">HAGO<br/>LA MÍA<span>®</span></Link><nav className="desktop-nav" aria-label="Navegación principal"><Link to="/tienda">Tienda</Link><Link to="/personalizador">Personalizador</Link><a href="/#como-funciona">Cómo funciona</a><a href="/#cantidad">Por cantidad <ArrowUpRight size={13}/></a></nav><div className="header-actions"><Link to="/carrito" className="cart-link" aria-label={`Carrito, ${cart.isLoading ? 'cargando' : cart.lines.length + ' productos'}`}><ShoppingBag size={19}/><span className="cart-label">Carrito</span><span className="cart-badge">{cart.isLoading ? '–' : cart.lines.length}</span></Link><button className="menu-button" {...menu.triggerProps} aria-label={menu.isOpen ? 'Cerrar menú' : 'Abrir menú'}>{menu.isOpen ? <X/> : <Menu/>}</button></div>{menu.isOpen && <nav className="mobile-nav" {...menu.panelProps} aria-label="Navegación móvil"><Link onClick={menu.close} to="/tienda">Tienda</Link><Link onClick={menu.close} to="/personalizador">Personalizador</Link><a onClick={menu.close} href="/#como-funciona">Cómo funciona</a><a onClick={menu.close} href="/#contacto">Contacto</a></nav>}</header>{navigation.state !== 'idle' && <div className="navigation-progress" role="status" aria-label="Cargando página"/>}</>;
+}

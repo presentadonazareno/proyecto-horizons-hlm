@@ -1,0 +1,5 @@
+import { useEffect } from 'react';
+import { Link } from 'react-router';
+import { Check, ArrowUpRight } from 'lucide-react';
+import { useCart } from '@/hooks/use-ecommerce-cart';
+export function CheckoutResult({success}:{success:boolean}) {const {clear,isLoading}=useCart();useEffect(()=>{if(success&&!isLoading)clear();},[success,isLoading,clear]);return <section className="checkout-result section-rail"><span className="result-icon">{success?<Check size={38}/>:<ArrowUpRight size={38}/>}</span><p className="eyebrow">{success?'TU IDEA YA ESTÁ EN CAMINO':'PODEMOS SEGUIR DESPUÉS'}</p><h1>{success?'¡Gracias por hacer la tuya!':'Tu carrito sigue siendo tuyo.'}</h1><p>{success?'El checkout se completó. Recibirás por email los detalles de tu pedido y su estado de pago. Si elegiste una opción de pago pendiente, seguí las instrucciones del checkout.':'No se realizó ningún cobro. Guardamos las prendas en tu carrito para que puedas retomar la compra cuando quieras.'}</p><Link className="button dark" to={success?'/tienda':'/carrito'}>{success?'Volver a la tienda':'Retomar mi compra'}<ArrowUpRight size={18}/></Link></section>;}

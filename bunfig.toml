@@ -1,0 +1,6 @@
+# Keep npm's single hoisted node_modules: template tooling and generated code resolve packages from the root.
+[install]
+linker = "hoisted"
+# Resolve only versions published at least 3 days ago, so a hijacked release is usually pulled before a site installs it.
+# Versions already in bun.lock are not re-checked.
+minimumReleaseAge = 259200

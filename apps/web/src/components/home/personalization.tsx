@@ -1,0 +1,3 @@
+import { ArrowUpRight, Asterisk } from 'lucide-react';
+import { Link } from 'react-router';
+export function Personalization() { return <section id="personalizacion" className="personalization section-rail"><p className="eyebrow">01 / EL LIENZO SOS VOS</p><div className="statement"><h2>Una remera puede<br/>decir <span>mucho más.</span></h2><div><Asterisk className="section-star" size={58} strokeWidth={1.3}/><p>Un dibujo. Una frase. Una idea que no te podés sacar de la cabeza. Nosotros ponemos la prenda; vos, lo que la hace única.</p><p>Para vos, para regalar o para tu proyecto.<br/><strong>Desde una unidad, sin vueltas.</strong></p><Link className="text-link" to="/personalizador">Abrir el personalizador <ArrowUpRight size={19}/></Link></div></div></section>; }

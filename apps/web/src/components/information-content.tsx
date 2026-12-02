@@ -1,0 +1,2 @@
+import { faqs } from '@/data/faqs';
+export function InformationContent(){return <section className="information section-rail"><p className="eyebrow">ANTES DE HACER LA TUYA</p><h1>Todo claro.<br/>Desde el principio.</h1><p className="information-lead">Personalización, pagos y envíos. Encontrá las respuestas o contanos tu consulta.</p><div className="faq-list">{faqs.map(f=><details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div><a className="button dark" href="/#contacto">Tengo otra consulta</a></section>;}
